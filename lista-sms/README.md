@@ -2,7 +2,7 @@
 
 Formularz na stronie głównej kombuczka.pl zapisuje numer telefonu do arkusza Google „Kombuczka – lista SMS” (konto Google Tomka). Bez imienia, bez powiadomień mailem, żeby numery były tylko w jednym miejscu.
 
-## Wdrożenie (raz)
+## Wdrożenie (zrobione 22.12.2026, konto tomek.baczkowski@gmail.com; kroki na wypadek zakładania od nowa)
 
 1. Nowy arkusz „Kombuczka – lista SMS”, nieudostępniony nikomu.
 2. Rozszerzenia → Apps Script, wklej całość `Kod.gs`, zapisz.

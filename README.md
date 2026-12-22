@@ -40,4 +40,6 @@ Formularz na stronie głównej (`src/partials/sms-form.html`), zapis przez skryp
 Google Analytics 4 (usługa „kombuczka.pl”, identyfikator `G-GLCD0BFP3B`, konto Google Tomka), od 24.11.2026.
 Skrypt `src/static/js/analityka.js` wczytuje GA4 dopiero po zgodzie odwiedzającego (okienko na dole strony, wybór zapamiętany w przeglądarce; link „Ustawienia statystyk” w stopce otwiera je ponownie). Liczy też kliknięcia e-mail, telefon i WhatsApp jako zdarzenia `kontakt_email`, `kontakt_telefon`, `kontakt_whatsapp`. Opis w polityce prywatności (`prywatnosc.html`). Ten sam plik jest w repozytoriach rowerowy-komprachcice i tomekbaczkowski_pl – zmiany wprowadzać we wszystkich.
 
+Anonimowy licznik ruchu: `src/static/js/ruch.js` na każdej podstronie, bez cookies i bez zgody, zapis do arkusza „Ruch – kombuczka.pl”. Szczegóły: `licznik/README.md`. Atrybut `data-licznik="tak"` przy `analityka.js` zmienia tekst okienka zgody na zgodny z licznikiem.
+
 Google Search Console: usługa `https://kombuczka.pl/`, weryfikacja plikiem `src/static/google3c1a9864a3aa46fe.html` (nie usuwać), mapa witryny przesłana 24.11.2026.

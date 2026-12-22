@@ -3,6 +3,7 @@
 //   data-ga="G-XXXXXXXXXX"      identyfikator pomiaru GA4
 //   data-polityka="/prywatnosc/" adres polityki prywatności
 //   data-kliki="tak"            liczyć kliknięcia e-mail, telefon, WhatsApp (pomiń, jeśli strona liczy je sama)
+//   data-licznik="tak"          strona ma też anonimowy licznik ruch.js – okienko mówi o nim wprost
 // Przycisk lub link z atrybutem data-zgody ponownie otwiera okienko wyboru.
 (function () {
   var s = document.currentScript || document.querySelector('script[data-ga]');
@@ -10,6 +11,7 @@
   var ID = s.getAttribute('data-ga');
   var POLITYKA = s.getAttribute('data-polityka') || '/';
   var KLIKI = s.getAttribute('data-kliki') === 'tak';
+  var LICZNIK = s.getAttribute('data-licznik') === 'tak';
   var KLUCZ = 'zgoda-analityka';
   var zaladowane = false;
 
@@ -66,7 +68,9 @@
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Zgoda na statystyki');
     d.innerHTML = '<p>Chcemy liczyć odwiedziny w Google Analytics, żeby wiedzieć, skąd przychodzą goście i które strony są przydatne. ' +
-      'To zapisze na Twoim urządzeniu pliki cookie Google. Bez Twojej zgody nic nie liczymy. ' +
+      'To zapisze na Twoim urządzeniu pliki cookie Google. ' +
+      (LICZNIK ? 'Bez zgody Google Analytics się nie włączy. Osobno, także bez zgody, działa nasz anonimowy licznik: bez plików cookie i bez rozpoznawania osób. '
+        : 'Bez Twojej zgody nic nie liczymy. ') +
       '<a href="' + POLITYKA + '">Polityka prywatności</a></p>' +
       '<div class="zgody-przyciski"><button type="button" class="zgody-nie">Nie zgadzam się</button>' +
       '<button type="button" class="zgody-tak">Zgadzam się</button></div>';

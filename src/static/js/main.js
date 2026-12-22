@@ -80,6 +80,57 @@
     if (t) track(t.getAttribute('data-track') === 'email' ? 'Klik e-mail' : 'Klik WhatsApp');
   });
 
+  // Lista SMS o nowych partiach: sam numer telefonu, zapis przez skrypt Google (lista-sms/Kod.gs)
+  var sms = document.getElementById('sms-form');
+  if (sms) (function () {
+    var smsStart = Date.now();
+    // Na telefonie stały przycisk „Zapytaj o termin” nie może zasłaniać formularza
+    if (sticky && 'IntersectionObserver' in window) new IntersectionObserver(function (w) {
+      sticky.classList.toggle('is-away', w[0].isIntersecting);
+    }).observe(sms);
+    var tel = sms.querySelector('#sms-telefon');
+    var zgoda = sms.querySelector('#sms-zgoda');
+    var blad = document.getElementById('sms-error');
+    var btn = sms.querySelector('button[type="submit"]');
+    function numer() { return tel.value.replace(/[\s().-]/g, '').replace(/^(\+48|0048|48(?=\d{9}$))/, ''); }
+    function telOk() { return /^(45|50|51|53|57|60|66|69|72|73|78|79|88)\d{7}$/.test(numer()); }
+    function zaznacz(el, ok) {
+      el.closest('.field').classList.toggle('is-invalid', !ok);
+      el.setAttribute('aria-invalid', String(!ok));
+      return ok;
+    }
+    tel.addEventListener('input', function () { if (telOk()) zaznacz(tel, true); });
+    zgoda.addEventListener('change', function () { if (zgoda.checked) zaznacz(zgoda, true); });
+    function gotowe() {
+      var box = sms.parentElement;
+      box.classList.add('is-sent');
+      box.querySelector('.success').focus();
+    }
+    sms.addEventListener('submit', function (e) {
+      e.preventDefault();
+      blad.hidden = true;
+      var a = zaznacz(tel, telOk()), b = zaznacz(zgoda, zgoda.checked);
+      if (!a) { tel.focus(); return; }
+      if (!b) { zgoda.focus(); return; }
+      if (sms.querySelector('[name="botcheck"]').checked) { gotowe(); return; }
+      var url = sms.getAttribute('data-url');
+      if (!url) { blad.hidden = false; return; }
+      btn.disabled = true; btn.textContent = 'Zapisuję…';
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ typ: 'sms', telefon: numer(), zgoda: true, sekundy: Math.round((Date.now() - smsStart) / 1000) })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (o) {
+          if (!o.ok) throw new Error(o.blad);
+          if (typeof window.gtag === 'function') window.gtag('event', 'zapis_sms'); // bez numeru
+          gotowe();
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = 'Zapisz mnie na listę'; blad.hidden = false; });
+    });
+  })();
+
   // Formularz oceny partii
   var form = document.getElementById('rate-form');
   if (!form) return;

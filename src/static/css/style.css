@@ -449,3 +449,18 @@ td.no{color:var(--ink-muted)}
 .hero__inset{left:auto; right:-36px; bottom:-40px; transform:rotate(3deg)}
 .hero .bubbles{right:auto; left:-14px}
 @media (max-width:640px){.hero__inset{right:-8px; left:auto; bottom:-32px; width:130px}}
+
+/* Lista SMS o nowych partiach (strona główna) */
+.sms-section{padding-top:0; scroll-margin-top:90px}
+.sms-card{display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(24px,5vw,72px); align-items:center}
+.sms-card h2{font-size:clamp(1.625rem,1.2rem + 1.5vw,2.25rem); margin-bottom:var(--s-4)}
+.sms-card .hint-text{margin-top:var(--s-4)}
+.sms-card .btn{width:100%}
+.field > label.check{display:grid; grid-template-columns:24px 1fr; gap:12px; font-weight:400; font-size:var(--fs-xs); line-height:1.45; margin:0; cursor:pointer}
+.check input{width:24px; height:24px; margin:0; accent-color:var(--green-700); cursor:pointer}
+#sms-error:not([hidden]){display:block}
+@media (max-width:1020px){.sms-card{grid-template-columns:1fr}}
+.nobr{white-space:nowrap}
+.sticky-cta.is-away{opacity:0!important; pointer-events:none!important}
+/* Poradnik: tabela przewija się w swojej ramce, nie rozpycha strony na telefonie */
+.guide-layout > *{min-width:0}

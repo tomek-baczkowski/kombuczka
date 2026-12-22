@@ -1,0 +1,41 @@
+<section class="section sms-section" id="lista-sms">
+  <div class="wrap">
+    <div class="card sms-card">
+      <div class="sms-card__text">
+        <span class="eyebrow">Nowe partie kombuchy</span>
+        <h2>Dam Ci znać, gdy nowa partia będzie gotowa</h2>
+        <p>Zostaw numer telefonu. Wyślę SMS, kiedy kolejna partia dobrze się wyfermentuje i będzie gotowa do sprzedaży.</p>
+        <ul class="ticks">
+          <li>Osoby z listy mają pierwszeństwo w składaniu zamówień</li>
+          <li>Najwyżej jeden SMS na 2 miesiące, tylko w sezonie: od kwietnia do października</li>
+          <li>Nie sprzedajemy numerów i nie przekazujemy ich innym firmom</li>
+        </ul>
+      </div>
+      <div class="sms-card__form">
+        <!-- data-url: adres /exec skryptu Google z lista-sms/Kod.gs -->
+        <form id="sms-form" data-url="" novalidate>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="field">
+            <label for="sms-telefon">Numer telefonu</label>
+            <input class="input" id="sms-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="np. 600 000 000" aria-describedby="sms-telefon-err" required>
+            <p class="error-text" id="sms-telefon-err">Wpisz polski numer komórkowy, 9 cyfr.</p>
+          </div>
+          <div class="field">
+            <label class="check" for="sms-zgoda">
+              <input type="checkbox" id="sms-zgoda" name="zgoda" aria-describedby="sms-zgoda-err" required>
+              <span>Zgadzam się, żeby Kombuczka Sp. z o.o. wysyłała mi na ten numer <span class="nobr">SMS-y</span> o nowych partiach kombuchy i możliwości ich zamówienia.</span>
+            </label>
+            <p class="error-text" id="sms-zgoda-err">Bez tej zgody nie możemy wysłać SMS-a.</p>
+          </div>
+          <button class="btn btn--primary" type="submit">Zapisz mnie na listę</button>
+          <p class="error-text" id="sms-error" role="alert" hidden>Nie udało się zapisać. Spróbuj za chwilę albo napisz na kombuczka@gmail.com.</p>
+          <p class="hint-text">Numer usuwamy po 1,5 roku. Możesz wypisać się wcześniej: odpisz STOP na SMS albo napisz na kombuczka@gmail.com. Szczegóły w <a href="{{R}}prywatnosc/#lista-sms">polityce prywatności</a>.</p>
+        </form>
+        <div class="success" role="status" tabindex="-1">
+          <h3>Numer zapisany</h3>
+          <p class="muted">Odezwę się SMS-em, gdy nowa partia będzie gotowa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

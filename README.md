@@ -33,6 +33,10 @@ Stare rekordy (do ewentualnego powrotu): A `kombuczka.pl` i A `www` → 185.208.
 
 Wysyła przez Web3Forms (darmowy plan, 250 zgłoszeń miesięcznie) na adres ustawiony w panelu Web3Forms. Klucz formularza jest publiczny i może być w kodzie. Ochrona przed spamem: ukryte pole `botcheck`, blokada zbyt szybkiego wysłania i filtr Web3Forms; jeśli pojawi się spam, w panelu można włączyć captchę.
 
+## Lista SMS o nowych partiach
+
+Formularz na stronie głównej (`src/partials/sms-form.html`), zapis przez skrypt Google do arkusza. Kod skryptu, wdrożenie i zasady wysyłki: `lista-sms/README.md`.
+
 ## Analityka
 
 Google Analytics 4 (usługa „kombuczka.pl”, identyfikator `G-GLCD0BFP3B`, konto Google Tomka), od 24.11.2026.

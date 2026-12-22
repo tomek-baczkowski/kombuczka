@@ -4,6 +4,8 @@
  * Zapisuje numer telefonu z formularza na stronie głównej razem z datą i treścią zgody
  * i codziennie usuwa numery starsze niż 18 miesięcy (tak obiecuje polityka prywatności).
  * Wdrożenie: lista-sms/README.md.
+ * Skrypt prosi o dostęp tylko do tego jednego arkusza:
+ * @OnlyCurrentDoc
  */
 const KARTA = 'Lista SMS';
 const KOLUMNY = ['Telefon', 'Data zgody', 'Treść zgody'];
